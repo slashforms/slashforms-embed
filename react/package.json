@@ -1,0 +1,56 @@
+{
+  "name": "@slashforms/react",
+  "version": "0.1.0",
+  "description": "React component and hook for embedding SlashForms forms: inline, popup or drawer.",
+  "license": "MIT",
+  "homepage": "https://slashforms.ai/docs/platform/embeds",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/slashforms/slashforms-embed.git",
+    "directory": "react"
+  },
+  "bugs": {
+    "email": "hello@slashforms.ai"
+  },
+  "author": {
+    "name": "SlashForms",
+    "email": "hello@slashforms.ai",
+    "url": "https://slashforms.ai"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "tsc -p tsconfig.json"
+  },
+  "keywords": [
+    "slashforms",
+    "forms",
+    "form-builder",
+    "react",
+    "react-component",
+    "embed",
+    "popup",
+    "drawer"
+  ],
+  "dependencies": {
+    "@slashforms/embed": "^0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "typescript": "^5.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

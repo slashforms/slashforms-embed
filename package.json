@@ -1,0 +1,11 @@
+{
+  "name": "slashforms-embed",
+  "private": true,
+  "workspaces": [
+    "embed",
+    "react"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces"
+  }
+}

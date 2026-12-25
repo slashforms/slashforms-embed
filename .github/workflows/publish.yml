@@ -1,0 +1,43 @@
+# Publishes @slashforms/embed, then @slashforms/react, on a version tag such as 0.1.1.
+# npm trusted publishing (OIDC): there is no NPM_TOKEN. Setup is in README.md.
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      # Lets the job prove its identity to npm, which also signs the provenance.
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          registry-url: 'https://registry.npmjs.org'
+          # No cache in release builds: a poisoned one would end up in the package.
+          package-manager-cache: false
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Publish the versions npm doesn't have yet
+        run: |
+          for package in embed react; do
+            spec=$(node -p "const p = require('./$package/package.json'); p.name + '@' + p.version")
+            if [ -n "$(npm view "$spec" version 2>/dev/null)" ]; then
+              echo "$spec is already on npm"
+            else
+              npm publish -w "$package"
+            fi
+          done
